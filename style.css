@@ -1,0 +1,66 @@
+
+/* LETTER INSIDE ENVELOPE */
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 190px;
+
+    left: 6%;
+    bottom: 8px;
+
+    background: #fff8e9;
+    color: #574438;
+
+    padding: 24px 22px;
+    border-radius: 5px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    z-index: 3;
+
+    transform: translateY(0);
+    transition: transform 1s cubic-bezier(.22,.61,.36,1);
+}
+
+/* LETTER COMES OUT */
+
+.letter.pulling {
+    transform: translateY(-150px);
+}
+
+/* READING MODE */
+
+.letter.reading {
+    position: fixed;
+    bottom: auto;
+    z-index: 30;
+
+    transform: none;
+}
+
+/* CLOSING MODE */
+
+.letter.returning {
+    z-index: 3 !important;
+}
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    z-index: 4;
+}
+
+/* ENVELOPE FLAP */
+
+.envelope-flap {
+    z-index: 5;
+    transform-origin: top;
+    transition: transform .75s ease;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}

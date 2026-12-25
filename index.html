@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #8b303b, transparent 65%),
+        linear-gradient(135deg, #4b101c, #21070e);
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px 65px;
+    position: relative;
+}
+
+.greeting {
+    margin-bottom: 45px;
+    z-index: 2;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #e7c5a0;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 11vw, 90px);
+    font-weight: normal;
+    color: #f5dfb3;
+    margin: 15px 0;
+}
+
+.greeting p {
+    font-size: 12px;
+    color: #ead9d5;
+    letter-spacing: 1px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    width: 320px;
+    height: 230px;
+    position: relative;
+    z-index: 21;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 210px;
+    bottom: 0;
+    left: 0;
+    overflow: visible;
+    isolation: isolate;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #a83c43;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+/* LETTER */
+
+.letter {
+    position: absolute;
+    width: 88%;
+    height: 190px;
+    left: 6%;
+    bottom: 8px;
+
+    background: #fff8e9;
+    color: #574438;
+
+    padding: 25px 22px;
+    border-radius: 5px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    z-index: 3;
+
+    transform: translateY(0);
+    transition: transform 1s cubic-bezier(.22,.8,.25,1);
+}
+
+/* PULL LETTER OUT */
+
+.letter.pulling {
+    transform: translateY(-150px);
+}
+
+/* LETTER CONTENT */
+
+.letter-content {
+    text-align: left;
+}
+
+.letter-date {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b58a63;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.letter p {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.letter h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    font-weight: normal;
+    margin-top: 25px;
+}
+
+/* READING MODE */
+
+.letter.reading {
+    position: fixed;
+    z-index: 30;
+    bottom: auto;
+    transform: none;
+    border-radius: 6px;
+
+    transition:
+        top 1s cubic-bezier(.22,.8,.25,1),
+        left 1s cubic-bezier(.22,.8,.25,1),
+        width 1s cubic-bezier(.22,.8,.25,1),
+        height 1s cubic-bezier(.22,.8,.25,1);
+}
+
+/* RETURNING */
+
+.letter.returning {
+    z-index: 3 !important;
+}
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #c95659;
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 4;
+}
+
+/* FLAP */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #e17b75;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 60%
+    );
+
+    transform-origin: top;
+    transition: transform .75s ease;
+    z-index: 5;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* HEART */
+
+.heart {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffe0c9;
+    font-size: 30px;
+    z-index: 6;
+    transition: opacity .3s;
+}
+
+.envelope.open .heart {
+    opacity: 0;
+}
+
+/* BUTTONS */
+
+.instruction {
+    color: #ead9d5;
+    font-size: 12px;
+    margin-top: 30px;
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+button {
+    margin-top: 22px;
+    padding: 14px 32px;
+    background: #d8bd8d;
+    color: #4b101c;
+    border: none;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+    z-index: 2;
+}
+
+button:hover {
+    background: #fff0ce;
+    transform: translateY(-3px);
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    position: absolute;
+    bottom: 20px;
+    color: #d8b8b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* SNOW */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .7;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 500px) {
+    .greeting {
+        margin-bottom: 35px;
+    }
+
+    .envelope-area {
+        width: 280px;
+        height: 220px;
+    }
+
+    .envelope {
+        height: 190px;
+    }
+
+    .letter {
+        height: 174px;
+        padding: 22px 18px;
+    }
+
+    .letter p {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" preload="auto" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="snow-container" id="snow"></div>
+
+<main class="container">
+
+    <div class="greeting">
+        <span class="subtitle">
+            A LITTLE SOMETHING FOR YOU
+        </span>
+
+        <h1>Merry Christmas!</h1>
+
+        <p>
+            wishing you a wonderful day filled with love and happiness
+        </p>
+    </div>
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope-area">
+
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-back"></div>
+
+            <!-- LETTER -->
+
+            <div class="letter" id="letter">
+
+                <div class="letter-content">
+
+                    <span class="letter-date">
+                        DECEMBER 25, 2026
+                    </span>
+
+                    <h2>Dear You</h2>
+
+                    <p>
+                        Merry Christmas!
+                    </p>
+
+                    <p>
+                        merry christmas to my fav person, i hope u know how special ure to me, 
+                        having u around is already one of the best gifts i could ever ask for.
+                    </p>
+
+                    <p>
+                        im always wishing for ur happiness, ur dreams, 
+                        n everything ur heart desires, u deserve to feel loved n appreciated. 
+                    </p>
+
+                    <p>
+                         not just today but every single day, im happy if u happy, im so thankful that i met u without 
+                         knowing ud become someone important to me, always take care of urself ily more.
+                    </p>
+
+                    <p>
+                        stay happy, stay healthy, and never
+                        forget how precious u are. thank u for being someone who brings
+                        happiness and warmth into this world, may every little wish in ur heart come true.
+                    </p>
+
+                    <h3>With love ♡</h3>
+
+                </div>
+
+            </div>
+
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="heart">♥</div>
+
+        </div>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+        Tap the envelope to open your letter
+    </p>
+
+    <button id="openBtn">
+        OPEN YOUR LETTER
+    </button>
+
+    <button id="closeBtn" class="hidden">
+        CLOSE LETTER
+    </button>
+
+    <footer>
+        COPYRIGHT NANA CHRISTMAS 2026
+    </footer>
+
+</main>
+
+<script>
+
+/* ELEMENTS */
+
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+
+const openBtn = document.getElementById("openBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+const instruction = document.getElementById("instruction");
+const music = document.getElementById("bgMusic");
+
+let isOpen = false;
+let isAnimating = false;
+
+/* HELPERS */
+
+function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function nextFrame() {
+    return new Promise(resolve => requestAnimationFrame(resolve));
+}
+
+/* OPEN LETTER */
+
+async function openLetter() {
+
+    if (isOpen || isAnimating) return;
+
+    isAnimating = true;
+    isOpen = true;
+
+    // PLAY MUSIC DIRECTLY ON THE WEBSITE
+    if (music.paused) {
+        music.play().catch(error => {
+            console.log("Audio playback blocked:", error);
+        });
+    }
+
+    // OPEN ENVELOPE FLAP
+    envelope.classList.add("open");
+
+    await wait(250);
+
+    // PULL LETTER OUT
+    letter.classList.add("pulling");
+
+    await wait(1050);
+
+    // SAVE LETTER POSITION
+    const start = letter.getBoundingClientRect();
+
+    // PREPARE LETTER FOR CENTER ANIMATION
+    letter.style.transition = "none";
+
+    letter.classList.remove("pulling");
+    letter.classList.add("reading");
+
+    letter.style.top = start.top + "px";
+    letter.style.left = start.left + "px";
+    letter.style.width = start.width + "px";
+    letter.style.height = start.height + "px";
+    letter.style.zIndex = "30";
+
+    letter.offsetHeight;
+
+    letter.style.transition = "";
+
+    await nextFrame();
+
+    // READING SIZE
+    const targetWidth = Math.min(
+        440,
+        window.innerWidth * 0.88
+    );
+
+    const targetHeight = Math.min(
+        560,
+        window.innerHeight * 0.72
+    );
+
+    // MOVE LETTER TO CENTER
+    letter.style.top =
+        (window.innerHeight - targetHeight) / 2 + "px";
+
+    letter.style.left =
+        (window.innerWidth - targetWidth) / 2 + "px";
+
+    letter.style.width = targetWidth + "px";
+    letter.style.height = targetHeight + "px";
+
+    openBtn.classList.add("hidden");
+
+    instruction.innerText =
+        "Enjoy reading your letter ♡";
+
+    await wait(1050);
+
+    closeBtn.classList.remove("hidden");
+
+    isAnimating = false;
+}
+
+/* CLOSE LETTER */
+
+async function closeLetter() {
+
+    if (!isOpen || isAnimating) return;
+
+    isAnimating = true;
+    isOpen = false;
+
+    closeBtn.classList.add("hidden");
+
+    instruction.innerText =
+        "Sending warm Christmas wishes ♡";
+
+    // CURRENT LETTER POSITION
+    const current = letter.getBoundingClientRect();
+
+    // ENVELOPE POSITION
+    const env = envelope.getBoundingClientRect();
+
+    // ORIGINAL LETTER SIZE
+    const targetHeight =
+        window.innerWidth <= 500 ? 174 : 190;
+
+    const targetWidth = env.width * 0.88;
+
+    const targetLeft =
+        env.left + env.width * 0.06;
+
+    const targetTop =
+        env.bottom - 8 - targetHeight;
+
+    // SET CURRENT POSITION
+    letter.style.top = current.top + "px";
+    letter.style.left = current.left + "px";
+    letter.style.width = current.width + "px";
+    letter.style.height = current.height + "px";
+    letter.style.zIndex = "3";
+
+    letter.classList.add("returning");
+
+    letter.offsetHeight;
+
+    await nextFrame();
+
+    // RETURN LETTER INTO ENVELOPE
+    letter.style.top = targetTop + "px";
+    letter.style.left = targetLeft + "px";
+    letter.style.width = targetWidth + "px";
+    letter.style.height = targetHeight + "px";
+
+    await wait(1050);
+
+    // RESET LETTER POSITION
+    letter.classList.remove("reading", "returning");
+
+    letter.style.top = "";
+    letter.style.left = "";
+    letter.style.width = "";
+    letter.style.height = "";
+    letter.style.zIndex = "";
+    letter.style.transition = "";
+
+    // CLOSE FLAP AFTER LETTER RETURNS
+    envelope.classList.remove("open");
+
+    await wait(750);
+
+    openBtn.classList.remove("hidden");
+
+    instruction.innerText =
+        "Tap the envelope to open your letter ♡";
+
+    isAnimating = false;
+}
+
+/* BUTTON EVENTS */
+
+openBtn.addEventListener("click", openLetter);
+
+closeBtn.addEventListener("click", closeLetter);
+
+/* ENVELOPE CLICK */
+
+envelope.addEventListener("click", () => {
+
+    if (!isOpen && !isAnimating) {
+        openLetter();
+    }
+
+});
+
+/* SNOW ANIMATION */
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 55; i++) {
+
+    const flake = document.createElement("span");
+
+    flake.className = "snowflake";
+    flake.innerHTML = "❄";
+
+    flake.style.left =
+        Math.random() * 100 + "%";
+
+    flake.style.fontSize =
+        (Math.random() * 10 + 8) + "px";
+
+    flake.style.animationDuration =
+        (Math.random() * 8 + 5) + "s";
+
+    flake.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    snow.appendChild(flake);
+}
+
+</script>
+
+</body>
+</html>
